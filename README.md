@@ -43,15 +43,29 @@ After 5 seconds of no motion, it resets to OFF
 🔧 Customization Ideas
 Change delay:
 filters:
-  - delayed_off: 30s
+
+```  - delayed_off: 30s ```
 Add LED indicator
 Trigger automations (lights, alarms, notifications)
 Battery-powered version with deep sleep
+
+| PIR Sensor | ESP32     |
+| ---------- | --------- |
+| VCC        | 5V / 3.3V |
+| GND        | GND       |
+| OUT        | GPIO6     |
+
 
 🛡️ Security Notes
 Always use:
 Strong OTA password
 API encryption key
+
+🖨️ 3D Printed Case
+
+I designed a custom enclosure for this project:
+
+👉 Download it here: [MakerWorld case](https://makerworld.com/en/models/2475603-pir-sensor-esp32-s3-xiao-case#profileId-2718568)
 
 Never commit real credentials to GitHub
 📜 License
