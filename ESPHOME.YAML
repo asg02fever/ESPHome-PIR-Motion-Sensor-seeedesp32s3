@@ -1,0 +1,40 @@
+esphome:
+  name: pir_motion_node
+  friendly_name: PIR Motion Node
+
+esp32:
+  board: seeed_xiao_esp32s3
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  encryption:
+    key: "YOUR_API_KEY_HERE"
+
+ota:
+  - platform: esphome
+    password: "YOUR_OTA_PASSWORD_HERE"
+
+wifi:
+  ssid: "YOUR_WIFI_SSID"
+  password: "YOUR_WIFI_PASSWORD"
+
+  ap:
+    ssid: "Fallback-Hotspot"
+    password: "CHANGE_ME_PASSWORD"
+
+captive_portal:
+
+binary_sensor:
+  - platform: gpio
+    pin:
+      number: GPIO6
+      mode:
+        input: true
+        pulldown: true
+    name: "PIR Motion"
+    device_class: motion
+    filters:
+      - delayed_off: 5s
